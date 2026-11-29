@@ -42,5 +42,6 @@
     # ubuntu-mono
     victor-mono # ligatures
     zed-mono # ligatures, breaks starship
+    pkgs.maple-mono.NF-unhinted # ligatures
   ];
 }

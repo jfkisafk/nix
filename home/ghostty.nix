@@ -11,12 +11,13 @@
     command = "/run/current-system/sw/bin/nu";
 
     font-family = "JetbrainsMono Nerd Font";
-    font-family-bold = "JetbrainsMono Nerd Font Bold";
     font-size = 12.75;
     font-feature = [
       "liga"
       "calt"
       "dlig"
+      "ss20"
+      "zero"
     ];
 
     cursor-style = "underline";
