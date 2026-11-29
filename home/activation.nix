@@ -34,6 +34,13 @@
     )
   '';
 
+  # Copied, not linked: Karabiner-Elements refuses a karabiner.json it cannot write
+  copyKarabinerConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    mkdir -p "$HOME/.config/karabiner"
+    rm -f "$HOME/.config/karabiner/karabiner.json"
+    install -m 644 ${import ./karabiner.nix { inherit pkgs; }} "$HOME/.config/karabiner/karabiner.json"
+  '';
+
   # herdr.nix binds ctrl+hjkl to this plugin; install needs git on PATH
   installHerdrPlugins = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     (

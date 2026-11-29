@@ -70,7 +70,6 @@
       };
       # Linked whole: Claude Code rejects plugin files that resolve outside the plugin dir.
       ".claude/mods/cost-ledger".source = ./claude-mods/cost-ledger;
-      ".config/karabiner/karabiner.json".source = import ./karabiner.nix { inherit pkgs; };
       ".config/diffnav/config.yml".text = ''
         ui:
           hideHeader: true

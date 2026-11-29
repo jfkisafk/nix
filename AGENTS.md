@@ -16,7 +16,7 @@ No tests, no linter. `nix fmt` runs `nixfmt`; `.githooks/pre-commit` runs it on 
 
 ## home/
 
-`home/home.nix` holds `home.file` (static dotfiles: rose-pine Claude theme, `scripts/claude-statusline.nu`, `.config/karabiner/karabiner.json`, `.config/nvim` as an out-of-store symlink to `/Volumes/nitro/nvim`, `.config/tuicr` from `home/tuicr/`) and a `programs` block of one-line imports.
+`home/home.nix` holds `home.file` (static dotfiles: rose-pine Claude theme, `scripts/claude-statusline.nu`, `.config/nvim` as an out-of-store symlink to `/Volumes/nitro/nvim`, `.config/tuicr` from `home/tuicr/`) and a `programs` block of one-line imports.
 
 `home/tuicr/` mirrors `~/.config/tuicr` (config plus the local `themes/rose-pine.toml`) and is linked with `recursive = true`, so the directory stays writable. tuicr has no home-manager module; its package is in `pkgs/system.nix`. New files there need `git add` before switching.
 
@@ -35,13 +35,13 @@ No tests, no linter. `nix fmt` runs `nixfmt`; `.githooks/pre-commit` runs it on 
 
 `home/scripts/nu-base.nu` holds the Nushell config that repos building on this flake can reuse: external completers, herdr keybinding, superfile `y`. They `source` it from their own config, as `home/nu.nix` does. It must come after carapace's init, which also sets `completions.external`; a module's plain `extraConfig` already lands there. Machine-specific Nushell config (PATH, aliases, env) stays in `home/nu.nix`.
 
-`home/karabiner.nix` is not a program module: it returns a `writeText` derivation linked as `.config/karabiner/karabiner.json` from `home.file`, leaving the directory writable for Karabiner-Elements.
+`home/karabiner.nix` is not a program module: it returns a `writeText` derivation that `home/activation.nix` copies to `~/.config/karabiner/karabiner.json` on every switch. Karabiner-Elements won't load a read-only `karabiner.json`, so don't link it from `home.file`; edits made in the Karabiner UI are overwritten on the next switch.
 
 Each `home/<file>.nix` is `{ ... }: { enable = true; ... }`, or `{ pkgs, ... }:` if it references `pkgs` — the attrset *is* the value of `programs.<name>`. The attr name is not always the filename: `claude-code`→`claude.nix`, `awscli`→`aws.nix`, `nushell`→`nu.nix`.
 
 Add a program: write `home/<file>.nix`, then add `<name> = import ./<file>.nix { };` to `programs` in `home/home.nix`, passing `{ inherit pkgs; }` only if the module takes `pkgs`. Copy `home/bat.nix` (minimal) or `home/git.nix` (full) for shape.
 
-`home/activation.nix` is the exception — `home.activation`, imported with `{ inherit pkgs lib; }`, entries are `lib.hm.dag.entryAfter ["writeBoundary"] ''…''`. Runs on every switch: SSH keygen + `gh ssh-key add`, `chsh` to `nu`, `mise upgrade`/`prune` against the tool list in `home/mise.nix`, and installing the `vim-herdr-navigation` herdr plugin that `home/herdr.nix` binds to ctrl+hjkl. Entries that read files written by home-manager use `entryAfter ["linkGeneration"]`.
+`home/activation.nix` is the exception — `home.activation`, imported with `{ inherit pkgs lib; }`, entries are `lib.hm.dag.entryAfter ["writeBoundary"] ''…''`. Runs on every switch: SSH keygen + `gh ssh-key add`, `chsh` to `nu`, `mise upgrade`/`prune` against the tool list in `home/mise.nix`, copying `karabiner.json`, and installing the `vim-herdr-navigation` herdr plugin that `home/herdr.nix` binds to ctrl+hjkl. Entries that read files written by home-manager use `entryAfter ["linkGeneration"]`.
 
 ## Conventions
 
