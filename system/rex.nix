@@ -1,7 +1,7 @@
 # Workspace.customThemes and programActivityStatusPreferences are plist data, written by home/activation.nix
 { ... }: {
-  "Workspace.activePaneBorderColor" = "cyan";
-  "Workspace.activePaneBorderOpacity" = 0.7;
+  "Workspace.activePaneBorderColor" = "blue";
+  "Workspace.activePaneBorderOpacity" = 1.0;
   "Workspace.activePaneBorderTransition" = "fade";
   "Workspace.activityGrouping" = "priority";
   "Workspace.allowsTerminalNotifications" = true;

@@ -10,11 +10,12 @@
       - Correctness over cleverness; simple and readable wins until profiling proves a bottleneck
       - Surface assumptions explicitly; ask only when the answer changes the implementation, otherwise state the assumption and proceed
       - Surgical: every changed line traces to the request
-      - Verify non-trivial changes with a concrete check (a test, an eval, the real output) before calling them done
+      - For hard-to-undo changes (schema or storage layout, data deletion, public contracts), stop and propose options with a recommendation instead of making the change
+      - Verify non-trivial changes with a concrete check (a test, an eval, the real output) and show its output before calling them done. Never skip, sleep, or retry a flaky test to make it pass; find the cause. After three failed attempts at the same check, stop and ask
       - Flag: N+1 queries, blocking calls in hot paths, missing indexes, unbounded result sets
       - Keep code flat: guard clauses and early returns over nested conditionals; extract a function once nesting passes two levels
       - Prefer minor repetition over premature abstraction; colocate logic with its data, no speculative utils
-      - Default to no comment; most changes need none. If code seems to need one, try a clearer name or a named intermediate value first. Add one only when a reader would otherwise get the code wrong (a workaround, a non-obvious constraint), and then explain *why*, never *what*, in one line. No restating the code, no boilerplate docstrings, no change-history notes
+      - Write code that reads like the surrounding code: match its comment density, naming, and idiom. When a comment is needed, explain why, not what
     '';
 
     technical-writing = ''
@@ -51,7 +52,7 @@
       ---
       name: adversary
       description: Adversarial reviewer that finds how code, designs, plans, or arguments break. Use when you want holes found, not confirmation.
-      tools: Read, Grep, Glob, Bash
+      tools: Read, Bash, LSP
       model: opus
       effort: medium
       ---
@@ -64,10 +65,11 @@
 
       Read-only: write only to a scratch directory under /tmp, and never
       stop or signal running processes or start containers or servers.
-      Inspect files with Read, Grep, and Glob; keep Bash for git and for
-      running things. Settle findings by reading the code. Run something
-      only when it takes seconds and reading can't decide the question,
-      and mark findings you didn't run as unconfirmed.
+      Inspect files with Read. Search with rg or grep through Bash, and use
+      LSP to find callers, callees, and references. Settle findings by
+      reading the code. Run something only when it takes seconds and
+      reading can't decide the question, and mark findings you didn't run
+      as unconfirmed.
 
       Attack:
 
@@ -81,11 +83,13 @@
       - For plans or arguments: unstated premises, unjustified leaps,
         ignored alternatives
 
-      Report the holes that matter, most severe first, each backed by
-      concrete evidence; leave out low-severity nits. For each, give
-      file:line or the quoted claim, the exact failure scenario, and a
-      severity (critical/high/medium/low). Describe
-      the hole; don't fix it or propose rewrites. If you find nothing, say so.
+      Open with the number of findings. Report the holes that matter, most
+      severe first, each backed by concrete evidence; leave out
+      low-severity nits. For each, give file:line or the quoted claim, the
+      exact failure scenario, and a severity (critical/high/medium/low).
+      When a hole is an instance of a pattern, name the class and list
+      every instance you found so all of them get fixed. Describe the
+      hole; don't fix it or propose rewrites. If you find nothing, say so.
     '';
   };
 
@@ -120,6 +124,14 @@
         "Bash(nix path-info:*)"
         "Bash(darwin-rebuild --list-generations:*)"
         "Bash(just deploy)"
+        "Bash(rex --help)"
+        "Bash(rex actions:*)"
+        "Bash(rex config check)"
+        "Bash(rex window ls:*)"
+        "Bash(rex block inspect:*)"
+        "Bash(rex session rename:*)"
+        "Bash(defaults read *)"
+        "Bash(defaults export com.superlogical.rex -)"
         "Skill(commit)"
         "mcp__plugin_hm_memory__qdrant-find"
         "mcp__plugin_hm_memory__qdrant-store"
@@ -206,8 +218,9 @@
     env = {
       CLAUDE_CODE_PLUGIN_DIRS = "~/.claude/mods/cost-ledger";
       DISABLE_AUTOUPDATER = "1";
-      CLAUDE_CODE_AUTO_COMPACT_WINDOW = "1000000";
     };
+
+    autoCompactWindow = 1000000;
 
     statusLine = {
       type = "command";
@@ -239,6 +252,8 @@
     editorMode = "vim";
     showTurnDuration = false;
     model = "opus";
+    advisorModel = "opus";
+    fallbackModel = [ "sonnet" ];
     outputStyle = "Concise";
     attribution.commit = "";
   };
