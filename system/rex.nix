@@ -1,6 +1,6 @@
 # Workspace.customThemes and programActivityStatusPreferences are plist data, written by home/activation.nix
 { ... }: {
-  "Workspace.activePaneBorderColor" = "blue";
+  "Workspace.activePaneBorderColor" = "green";
   "Workspace.activePaneBorderOpacity" = 1.0;
   "Workspace.activePaneBorderTransition" = "fade";
   "Workspace.activityGrouping" = "priority";
@@ -70,6 +70,8 @@
   "rex.agents.names-sessions" = true;
   "rex.developer-mode-enabled" = true;
   "rex.server.automatic-restart-enabled" = true;
+  "rex.server.block-plugin-reload-enabled" = false;
+  "rex.server.run-mode" = "bundled";
   "rex.server.tailnet-enabled" = true;
   "rex.server.tailnet-hostname" = "rex";
 }
