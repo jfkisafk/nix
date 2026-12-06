@@ -1,6 +1,7 @@
 { pkgs, ... }: with pkgs;
 [
   buildkit
+  checkstyle
   diffnav
   docker
   fastfetch
@@ -8,6 +9,7 @@
   fish
   fzf
   gcc
+  ghostscript
   gitleaks
   go-swagger
   grc
@@ -64,10 +66,12 @@
   tig
   tmuxifier
   tree
+  tree-sitter
   tuicr
   uv
   valkey
   vim
+  wget
   yj
   yq
   zsh
