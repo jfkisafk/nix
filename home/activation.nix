@@ -41,6 +41,16 @@
     install -m 644 ${import ./karabiner.nix { inherit pkgs; }} "$HOME/.config/karabiner/karabiner.json"
   '';
 
+  # Rex stores these as plist data holding JSON, which system.defaults can't write
+  writeRexDataDefaults = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ -d /Applications/Ghostty.app ]; then
+      /usr/bin/defaults write com.superlogical.rex Workspace.customThemes \
+        -data "$(${pkgs.nushell}/bin/nu ${./scripts/rex-themes.nu} ${./rex/themes.json} | /usr/bin/xxd -p | tr -d '\n')"
+    fi
+    /usr/bin/defaults write com.superlogical.rex Workspace.programActivityStatusPreferences \
+      -data "$(/usr/bin/xxd -p ${./rex/activity-status.json} | tr -d '\n')"
+  '';
+
   # herdr.nix binds ctrl+hjkl to this plugin; install needs git on PATH
   installHerdrPlugins = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
     (

@@ -1,0 +1,34 @@
+{
+  "done": {
+    "showsNotification": true,
+    "showsInTabs": true,
+    "sound": "success",
+    "isEnabled": true,
+    "playsSound": true,
+    "badgesDockIcon": true
+  },
+  "blocked": {
+    "showsNotification": true,
+    "showsInTabs": true,
+    "sound": "attention",
+    "isEnabled": true,
+    "playsSound": true,
+    "badgesDockIcon": true
+  },
+  "error": {
+    "showsNotification": true,
+    "showsInTabs": true,
+    "sound": "error",
+    "isEnabled": true,
+    "playsSound": true,
+    "badgesDockIcon": true
+  },
+  "working": {
+    "showsNotification": false,
+    "showsInTabs": true,
+    "sound": "loading",
+    "isEnabled": true,
+    "playsSound": true,
+    "badgesDockIcon": false
+  }
+}

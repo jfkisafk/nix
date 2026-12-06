@@ -73,6 +73,7 @@
   SoftwareUpdate.AutomaticallyInstallMacOSUpdates = true;
   universalaccess.reduceTransparency = true;
   CustomUserPreferences."com.apple.universalaccess".contrast = 0.20;
+  CustomUserPreferences."com.superlogical.rex" = import ./rex.nix { };
   trackpad = {
     ActuationStrength = 1;
     Clicking = true;
@@ -96,7 +97,7 @@
     wvous-br-corner = 10;
     persistent-apps = [
       "/System/Applications/Apps.app"
-      "/Applications/Ghostty.app"
+      "/Applications/Rex.app"
       "/Applications/Copilot.app"
       "/System/Applications/Mail.app"
       "/System/Applications/Messages.app"

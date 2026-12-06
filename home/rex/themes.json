@@ -1,0 +1,25 @@
+[
+  {
+    "id": "custom-EC87FA5F-5FD6-42D0-87FD-7C4D663CE254",
+    "name": "Rose Pine",
+    "ghostty": "Rose Pine",
+    "createdAt": 818119902.586212,
+    "overrides": {
+      "palette": {
+        "2": "#9ccfd8",
+        "4": "#3e8fb0",
+        "6": "#ea9a97",
+        "10": "#9ccfd8",
+        "12": "#3e8fb0",
+        "14": "#ea9a97"
+      }
+    }
+  },
+  {
+    "id": "custom-04C3FC02-AF5B-43D8-808F-B5A78D7DBCDC",
+    "name": "Rose Pine Moon",
+    "ghostty": "Rose Pine Moon",
+    "createdAt": 818119947.785723,
+    "overrides": {}
+  }
+]

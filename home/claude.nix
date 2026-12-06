@@ -193,6 +193,11 @@
               command = "bash \"$HOME/.claude/hooks/herdr-agent-state.sh\" session";
               timeout = 10;
             }
+            {
+              type = "command";
+              command = "/bin/sh -c 'rex __internal session-start --agent claude 2>/dev/null || true'";
+              timeout = 5;
+            }
           ];
         }
       ];

@@ -19,6 +19,7 @@
     "monodraw"
     "neat"
     "raycast"
+    "rex-app"
     "signal"
     "steam"
     "tickernotch"

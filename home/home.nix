@@ -78,6 +78,15 @@
           icons: nerd-fonts-full
           theme: catppuccin_mocha
       '';
+      ".config/rex/init.lua".source = ./rex/init.lua;
+      ".config/rex/smart-splits-rex.lua".source = "${
+        pkgs.fetchFromGitHub {
+          owner = "rawnly";
+          repo = "smart-splits-backend-rex";
+          rev = "13950be0566162a54d8e5225dadf6de2399e2ea4";
+          hash = "sha256-KgASAyevidE9TTMMjnynQlVen79GS6DCZ1UijrhhWi8=";
+        }
+      }/rex/lua/smart-splits-rex/init.lua";
       ".config/tuicr" = {
         source = ./tuicr;
         recursive = true;
