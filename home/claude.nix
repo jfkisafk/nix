@@ -201,6 +201,7 @@
     env = {
       CLAUDE_CODE_PLUGIN_DIRS = "~/.claude/mods/cost-ledger";
       DISABLE_AUTOUPDATER = "1";
+      CLAUDE_CODE_AUTO_COMPACT_WINDOW = "1000000";
     };
 
     statusLine = {

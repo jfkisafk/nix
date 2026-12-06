@@ -12,6 +12,7 @@
     stateVersion = "26.11";
     activation = import ./activation.nix { inherit pkgs lib; };
     file = {
+      ".hushlogin".text = "";
       ".claude/themes/rose-pine.json".text = builtins.toJSON {
         name = "Rose Pine";
         base = "dark-ansi";
