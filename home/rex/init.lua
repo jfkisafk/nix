@@ -31,6 +31,10 @@ rex.bind("resize/=", "pane.balance")
 rex.bind("resize/enter", "client.mode.exit")
 
 rex.bind("ctrl+a>s", "session.switch")
+rex.bind("ctrl+shift+j", "session.next")
+rex.bind("ctrl+shift+k", "session.previous")
+rex.bind("ctrl+a>shift+j", "client.tab.move_to_next_session")
+rex.bind("ctrl+a>shift+k", "client.tab.move_to_previous_session")
 
 rex.set("resume.trust.nvim", {
 	command = { "nvim" },
