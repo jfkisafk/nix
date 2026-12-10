@@ -66,3 +66,14 @@ def --env y [...args] {
     rm $lastdir
   }
 }
+
+# In Rex, replace the shell so quitting the program closes the pane.
+def --wrapped nvim [...args] {
+  if ($env.REX_BLOCK? | is-not-empty) { exec nvim ...$args } else { ^nvim ...$args }
+}
+def --wrapped claude [...args] {
+  if ($env.REX_BLOCK? | is-not-empty) { exec claude ...$args } else { ^claude ...$args }
+}
+def --wrapped opencode [...args] {
+  if ($env.REX_BLOCK? | is-not-empty) { exec opencode ...$args } else { ^opencode ...$args }
+}

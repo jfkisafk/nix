@@ -33,7 +33,7 @@ No tests, no linter. `nix fmt` runs `nixfmt`; `.githooks/pre-commit` runs it on 
 - Each rule lives in one file, except `lr` keeps its own copy of repo resolution and the `REVIEW.md` schema because it can be invoked cold.
 - `lc` never shows a full solution outside `tutor-mode` or the last `hint-mode` rung. Rung 4, tutor use on the problem in flight, and leaving an interview early are hard lapses.
 
-`home/scripts/nu-base.nu` holds the Nushell config that repos building on this flake can reuse: external completers, herdr keybinding, superfile `y`. They `source` it from their own config, as `home/nu.nix` does. It must come after carapace's init, which also sets `completions.external`; a module's plain `extraConfig` already lands there. Machine-specific Nushell config (PATH, aliases, env) stays in `home/nu.nix`.
+`home/scripts/nu-base.nu` holds the Nushell config that repos building on this flake can reuse: external completers, herdr keybinding, superfile `y`, and the `nvim`/`claude`/`opencode` wrappers that `exec` inside Rex so quitting closes the pane. They `source` it from their own config, as `home/nu.nix` does. It must come after carapace's init, which also sets `completions.external`; a module's plain `extraConfig` already lands there. Machine-specific Nushell config (PATH, aliases, env) stays in `home/nu.nix`.
 
 `home/karabiner.nix` is not a program module: it returns a `writeText` derivation that `home/activation.nix` copies to `~/.config/karabiner/karabiner.json` on every switch. Karabiner-Elements won't load a read-only `karabiner.json`, so don't link it from `home.file`; edits made in the Karabiner UI are overwritten on the next switch.
 
