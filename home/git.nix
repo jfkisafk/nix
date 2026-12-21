@@ -39,6 +39,8 @@
     core = {
       editor = "nvim -f";
       whitespace = "fix,-indent-with-non-tab,trailing-space,cr-at-eol";
+      fsmonitor = true;
+      untrackedCache = true;
     };
 
     user = {
@@ -72,9 +74,33 @@
       lgb = "log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset%n' --abbrev-commit --date=relative --branches";
     };
 
+    fetch = {
+      prune = true;
+      pruneTags = true;
+    };
+
+    diff = {
+      algorithm = "histogram";
+      colorMoved = "plain";
+      mnemonicPrefix = true;
+    };
+
+    rebase = {
+      autoStash = true;
+      autoSquash = true;
+    };
+
+    rerere = {
+      enabled = true;
+      autoupdate = true;
+    };
+
     gpg.format = "ssh";
-    rebase.autoStash = true;
-    rerere.enabled = true;
+    commit.verbose = true;
+    branch.sort = "-committerdate";
+    tag.sort = "version:refname";
+    column.ui = "auto";
+    help.autocorrect = "prompt";
     merge.conflictStyle = "zdiff3";
     pull.rebase = true;
     "diff \"pkgconfig\"".xfuncname = "[-[:alpha:]]+.*=.*\\{";
