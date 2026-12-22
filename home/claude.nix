@@ -217,6 +217,7 @@
 
     env = {
       CLAUDE_CODE_PLUGIN_DIRS = "~/.claude/mods/cost-ledger";
+      CLAUDE_CODE_DISABLE_ADVISOR_TOOL = "1";
       DISABLE_AUTOUPDATER = "1";
     };
 
@@ -244,15 +245,16 @@
 
     syntaxHighlightingDisabled = false;
     modelSettings = {
+      "claude-sonnet-5-6".effortLevel = "high";
       "claude-sonnet-5-5".effortLevel = "high";
       "claude-haiku-5-5".effortLevel = "high";
+      "claude-opus-5-6".effortLevel = "medium";
       "claude-opus-5-5".effortLevel = "medium";
     };
     theme = "custom:rose-pine";
     editorMode = "vim";
     showTurnDuration = false;
     model = "opus";
-    advisorModel = "opus";
     fallbackModel = [ "sonnet" ];
     outputStyle = "Concise";
     attribution.commit = "";
